@@ -64,15 +64,19 @@ Technical write-up: [Building a Secure MCP Bridge for ArcGIS Pro and ArcPy](http
 
 ## Why arcgis-mcp-bridge?
 
-| Feature | arcgis-mcp-bridge | geo2004/MCP-ArcGISPro | nicogis (C#/.NET) |
+| | arcgis-mcp-bridge | [Knight60/ArcGIS-Pro-MCP](https://github.com/Knight60/ArcGIS-Pro-MCP) | [geo2004/MCP-ArcGISPro](https://github.com/geo2004/MCP-ArcGISPro) |
 |---|---|---|---|
-| Tools | **100** | ~15 | ~10 |
-| **Dependency Sync** | **Deterministic (`uv.lock`)** | Imperative (`requirements.txt`) | Native NuGet |
-| Transport | stdio JSON-RPC | file-based IPC | Named Pipes |
-| Security Architecture | Documented PathGuard sandbox | None specified / default host access | None specified / default host access |
-| arcpy Isolation | **Two-process architecture** | Single process execution | Add-In in-process execution |
-| CI (Offline Verification) | ✅ Supported | ❌ Not available | ❌ Not available |
-| License | Apache-2.0 | MIT | MIT |
+| Runs as | Local Python server with a separate ArcPy worker process | C# add-in inside the ArcGIS Pro process | Local Python server with a bridge script inside a live ArcGIS Pro session |
+| Client transport | stdio | HTTP on `127.0.0.1` | stdio |
+| Tools | 100 typed geoprocessing tools | 114 named tools, plus any geoprocessing tool by name | 32, including any allowlisted geoprocessing tool by name |
+| Arbitrary Python | No general code-execution tool; `calculate_field` runs Python only with `confirm: true` (default: Arcade) | Yes, `execute_arcpy_code` | Off by default when the optional hardening layer loads |
+| Built-in limits | Declared path arguments checked against configured roots; `confirm: true` on ten state-mutating tools | Loopback only; README marks the tools that modify or delete data | Toolbox allowlist and destructive-tool blocklist in the hardening layer |
+| License | Apache-2.0 | AGPL-3.0 | MIT |
+
+Based on each project's README on 24 December 2026. To drive the project you
+have open in ArcGIS Pro interactively, an add-in is the better fit. This
+project is for scripted geoprocessing with declared inputs and path-checked
+arguments.
 
 ---
 
